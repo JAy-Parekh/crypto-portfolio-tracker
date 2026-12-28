@@ -1,0 +1,112 @@
+.crypto-page {
+  min-height: 75vh;
+  padding-block: clamp(2rem, 5vw, 3.5rem) 4rem;
+}
+
+.crypto-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.crypto-top input {
+  width: 100%;
+  max-width: 340px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.coin-filter { display: flex; gap: 1.25rem; margin-left: auto; }
+
+.coin-filter button {
+  padding: 0.75rem 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.coin-filter button[aria-pressed='true'] { border-color: var(--primary); color: var(--ink); font-weight: 700; }
+
+.crypto-page table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.crypto-page th,
+.crypto-page td {
+  padding: 0.9rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.crypto-page th {
+  position: sticky;
+  top: 69px;
+  z-index: 1;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.crypto-page th:nth-child(3),
+.crypto-page td:nth-child(3) { text-align: left; }
+
+.crypto-page .star { width: 2.75rem; padding: 0; }
+/* Sits above the row link, so the star can be clicked */
+.crypto-page td.star .watch { position: relative; z-index: 1; }
+
+.crypto-page .rank { width: 4rem; color: var(--muted); text-align: left; }
+
+.crypto-page th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: right;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.crypto-page th button:hover,
+.crypto-page th[aria-sort$='ending'] { color: var(--ink); font-weight: 700; }
+.crypto-page tbody tr:hover { background: var(--surface); }
+.crypto-page td.gain,
+.crypto-page td.loss { font-weight: 600; }
+
+/* Makes the whole row open the coin page */
+.crypto-page tbody tr { position: relative; cursor: pointer; }
+.crypto-page .coin::after { content: ''; position: absolute; inset: 0; }
+.coin { display: flex; align-items: center; gap: 0.8rem; }
+.coin strong { display: block; font-weight: 600; line-height: 1.3; }
+.coin span { color: var(--muted); font-size: 0.9rem; }
+
+@media (max-width: 780px) {
+  .crypto-page .hide-mobile,
+  .crypto-page .rank { display: none; }
+  .crypto-page th,
+  .crypto-page td { padding: 0.8rem 0.25rem; }
+  .crypto-page .star { padding: 0; width: 2.4rem; }
+  .crypto-page .star .watch { padding-left: 0; }
+  .crypto-top input { max-width: none; }
+}
+
+@media (max-width: 480px) {
+  .crypto-page td { font-size: 0.9rem; }
+  .crypto-page th { font-size: 0.85rem; }
+  .crypto-page th button { white-space: normal; }
+  .crypto-page .star { width: 2rem; }
+  .coin { gap: 0.4rem; }
+  .coin img { width: 26px; height: 26px; }
+}

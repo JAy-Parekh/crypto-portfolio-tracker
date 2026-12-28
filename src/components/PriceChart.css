@@ -1,0 +1,37 @@
+.price-chart {
+  --chart-line: var(--primary);
+  position: relative;
+  height: 360px;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.price-chart.down { --chart-line: var(--loss); }
+.price-chart svg { display: block; }
+
+.price-chart text {
+  fill: var(--muted);
+  font-size: 13px;
+}
+
+.price-chart .grid { stroke: var(--line); }
+.price-chart .cursor { stroke: var(--muted); }
+.price-chart .line { fill: none; stroke: var(--chart-line); stroke-width: 2; stroke-linejoin: round; }
+.price-chart circle { fill: var(--chart-line); stroke: var(--bg); stroke-width: 2; }
+
+.chart-tip {
+  position: absolute;
+  top: 0;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.chart-tip strong { display: block; font-size: 1rem; }

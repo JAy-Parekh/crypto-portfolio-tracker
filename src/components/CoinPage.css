@@ -1,0 +1,65 @@
+.coin-page {
+  min-height: 75vh;
+  padding-block: 1.75rem 4.5rem;
+}
+
+.back { color: var(--primary); font-weight: 600; }
+.back:hover { text-decoration: underline; }
+
+.coin-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  margin: 1.75rem 0 2.25rem;
+}
+
+.coin-header h1 { font-size: clamp(2rem, 4vw, 3rem); }
+.coin-header p { color: var(--muted); }
+.coin-price { margin-left: auto; text-align: right; }
+.coin-price strong { font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; }
+.coin-price span { font-weight: 600; }
+
+.coin-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 3rem 4rem;
+}
+
+.coin-page h2 { font-size: 1.4rem; }
+.coin-page aside h2:not(:first-child) { margin-top: 2.5rem; }
+
+.coin-page aside dl { margin-top: 0.5rem; }
+
+.coin-page aside dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.coin-page aside dt { color: var(--muted); }
+.coin-page aside dd { font-weight: 600; text-align: right; }
+.coin-page aside dd span { display: block; color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+
+.coin-description { margin-top: 0.75rem; white-space: pre-line; overflow-wrap: anywhere; }
+
+.coin-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.coin-links a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.coin-links a::first-letter { text-transform: uppercase; }
+.coin-links a { display: inline-block; }
+
+@media (max-width: 960px) {
+  .coin-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .coin-price { width: 100%; margin-left: 0; text-align: left; }
+}

@@ -1,0 +1,97 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 68px;
+}
+
+.logo {
+  color: var(--primary);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.currency {
+  display: flex;
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.currency button {
+  padding: 0.4rem 0.7rem;
+  border: 0;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.currency button:focus-visible { outline-offset: -3px; }
+.currency button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+
+.nav-menu {
+  display: flex;
+  margin-left: auto;
+  margin-right: 2rem;
+  align-items: center;
+  gap: 2rem;
+  font-weight: 500;
+}
+
+.nav-menu a:hover { color: var(--primary); }
+.nav-main { color: var(--primary); font-weight: 700; }
+
+.hamburger { display: none; }
+
+.icon-button {
+  padding: 13px;
+  margin-left: 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  line-height: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 1080px) {
+  .hamburger { display: block; margin: 0 -13px 0 0; }
+  .currency { margin-left: auto; margin-right: 0; }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 0.5rem 1.25rem 1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .nav-menu.open { display: flex; }
+  .nav-menu a { padding: 0.9rem 0; font-size: 1.1rem; }
+}
+
+/* Two lines beside the currency switch on phones */
+@media (max-width: 480px) {
+  .logo { max-width: 9rem; font-size: 1rem; white-space: normal; }
+  .currency { flex-shrink: 0; }
+  .currency button { padding: 0.4rem 0.5rem; }
+}

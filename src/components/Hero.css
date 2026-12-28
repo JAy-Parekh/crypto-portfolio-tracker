@@ -1,0 +1,35 @@
+.hero {
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.hero-text {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.5rem 4rem;
+  align-items: end;
+  margin-bottom: 2.5rem;
+}
+
+.hero-text p {
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+}
+
+.map-frame {
+  display: grid;
+  place-items: center;
+  height: 460px;
+  border-radius: 5px;
+  background: var(--surface);
+}
+
+.map-note {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 780px) {
+  .hero-text { grid-template-columns: 1fr; margin-bottom: 2rem; }
+  .map-frame { height: 420px; }
+}

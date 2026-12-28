@@ -1,0 +1,43 @@
+.market-map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.market-map li {
+  position: absolute;
+  padding: 2px;
+  container-type: size;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(6px, 7cqmin, 20px);
+  overflow: hidden;
+  border-radius: 3px;
+  background: #52635c;
+  color: #fff;
+  font-size: clamp(0.75rem, 8cqmin, 1.15rem);
+  line-height: 1.3;
+}
+
+.tile.gain { background: var(--button); }
+.tile.loss { background: #b5352b; }
+
+.tile strong {
+  font-size: clamp(0.9rem, 17cqmin, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.tile-price { margin-top: auto; }
+
+@container (max-height: 85px) or (max-width: 85px) {
+  .tile-price { display: none; }
+  .tile span:last-child { margin-top: auto; }
+}
+
+.tile:hover { filter: brightness(0.88); }

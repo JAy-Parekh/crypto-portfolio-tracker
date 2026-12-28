@@ -1,0 +1,24 @@
+.watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.watch:hover { color: var(--ink); }
+.watch svg { font-size: 1.1rem; }
+.watch[aria-pressed='true'] svg { color: var(--star); }
+
+.watch.with-text {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--field);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.watch.with-text:hover { background: var(--surface); }

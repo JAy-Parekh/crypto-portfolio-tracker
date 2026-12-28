@@ -1,0 +1,98 @@
+.portfolio {
+  min-height: 75vh;
+  padding-block: clamp(2rem, 5vw, 3.5rem) 4rem;
+}
+
+.portfolio header p { margin-top: 0.75rem; color: var(--muted); }
+.portfolio h2 { font-size: 1.5rem; }
+
+.portfolio-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem 2rem;
+  margin-top: 2rem;
+  padding-block: 1.5rem;
+  border-block: 1px solid var(--line);
+}
+
+.portfolio-summary dt { color: var(--muted); }
+.portfolio-summary dd { font-size: clamp(1.25rem, 2.3vw, 1.75rem); font-weight: 700; letter-spacing: -0.02em; }
+
+.portfolio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 3rem 4rem;
+  margin-top: 2.5rem;
+}
+
+.portfolio-tables { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 3rem; }
+.table-scroll { position: relative; overflow-x: auto; margin-top: 0.75rem; }
+.portfolio table { width: 100%; border-collapse: collapse; }
+.portfolio th { color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+
+.portfolio th,
+.portfolio td {
+  padding: 0.75rem 0 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.portfolio th:first-child,
+.portfolio td:first-child { padding-left: 0; text-align: left; }
+
+.holding-name { display: inline-flex; vertical-align: middle; align-items: center; gap: 0.6rem; font-weight: 600; }
+.holding-name:hover { text-decoration: underline; }
+.empty, .tax-warning, .tax-note, .hint { color: var(--muted); }
+.empty { margin-top: 0.75rem; }
+.tax-warning, .hint { font-size: 0.95rem; }
+.tax-warning { margin-top: 0.75rem; }
+.tax-note { max-width: 75ch; margin-top: 3.5rem; font-size: 0.95rem; }
+.trades-top { display: flex; justify-content: space-between; align-items: baseline; }
+
+.text-button {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.text-button:hover { text-decoration: underline; }
+
+.trade-form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.trade-form > label { display: grid; gap: 0.3rem; font-weight: 600; }
+.trade-form fieldset { display: flex; gap: 1.5rem; border: 0; }
+.trade-form fieldset label { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; cursor: pointer; }
+.trade-form [type='radio'] { width: 1.15rem; height: 1.15rem; accent-color: var(--primary); }
+.trade-form [role='status']:empty { display: none; }
+
+.trade-form select,
+.trade-form input:not([type='radio']) {
+  width: 100%;
+  min-width: 0;
+  height: 2.9rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+@media (max-width: 1000px) {
+  .portfolio-layout { grid-template-columns: minmax(0, 1fr); }
+  .portfolio aside { order: -1; }
+}
+
+@media (max-width: 700px) {
+  .portfolio-summary { grid-template-columns: 1fr 1fr; }
+}

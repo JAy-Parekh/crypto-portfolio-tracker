@@ -1,0 +1,105 @@
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --surface: #eef4f1;
+  --line: #d9e2dd;
+  --field: #7d8f87;
+  --ink: #15261f;
+  --muted: #52635c;
+  --primary: #0d7446;
+  --loss: #b5352b;
+  --star: #b87900;
+  /* Filled buttons and map tiles carry white text in both themes */
+  --button: #0d7446;
+  --button-hover: #095634;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #10201a;
+  --surface: #192d25;
+  --line: #2c4439;
+  --field: #78907f;
+  --ink: #e9f1ed;
+  --muted: #a6b8af;
+  --primary: #5fcb99;
+  --loss: #f28d81;
+  --star: #f0b93a;
+  --button-hover: #108a54;
+}
+
+/* Some coin logos are black, so they need a light circle in dark mode */
+:root[data-theme='dark'] img { border-radius: 50%; background: #fff; }
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Schibsted Grotesk', 'Segoe UI', sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 5.5vw, 4.25rem); font-weight: 700; letter-spacing: -0.035em; }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; letter-spacing: -0.025em; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.35rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--button);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover { background: var(--button-hover); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.gain { color: var(--primary); }
+.loss { color: var(--loss); }
+
+.status { padding: 2rem 1rem; text-align: center; }
+.status .btn { margin-top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

@@ -1,0 +1,16 @@
+.footer {
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.footer .container,
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+}
+
+.footer .container { justify-content: space-between; }
+.footer a:hover { color: var(--ink); text-decoration: underline; }
